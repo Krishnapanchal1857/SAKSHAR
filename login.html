@@ -2,19 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Login — SAKSHAR</title>
+<title>Login (Demo) — SAKSHAR</title>
 <link rel="stylesheet" href="shared.css">
 <style>
 .auth-page{min-height:100vh;background:var(--navy);display:flex;align-items:center;justify-content:center;padding:88px 20px 40px;position:relative;overflow:hidden}
 .auth-page::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 25% 40%,rgba(255,107,0,0.13) 0%,transparent 50%),radial-gradient(circle at 75% 70%,rgba(245,166,35,0.07) 0%,transparent 40%)}
-.auth-box{background:white;border-radius:20px;width:100%;max-width:440px;box-shadow:0 24px 80px rgba(0,0,0,0.32);overflow:hidden;position:relative;z-index:2}
-.auth-header{background:var(--navy-mid);padding:36px 40px 28px;text-align:center}
+.auth-box{background:white;border-radius:20px;width:100%;max-width:450px;box-shadow:0 24px 80px rgba(0,0,0,0.32);overflow:hidden;position:relative;z-index:2}
+.auth-header{background:var(--navy-mid);padding:34px 36px 26px;text-align:center}
 .auth-logo{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:800;color:white;letter-spacing:2px}
 .auth-logo span{color:var(--saffron)}
 .auth-title{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:700;color:white;margin-top:14px}
-.auth-subtitle{color:rgba(255,255,255,0.5);font-size:0.87rem;margin-top:5px}
-.auth-body{padding:32px 40px 40px}
-.admin-hint{background:#F3EEFF;border-radius:10px;padding:12px 14px;font-size:0.8rem;color:#7C3AED;border:1px solid rgba(124,58,237,0.2);margin-bottom:16px}
+.auth-subtitle{color:rgba(255,255,255,0.65);font-size:0.87rem;margin-top:5px}
+.demo-pill{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;background:rgba(255,107,0,0.2);border:1px solid rgba(255,107,0,0.45);color:#FFD8BC;font-size:0.75rem;font-weight:700;letter-spacing:0.6px;text-transform:uppercase}
+.auth-body{padding:28px 36px 36px}
+.demo-banner{background:#FFF8ED;border:1.5px solid #FCD39D;border-radius:12px;padding:12px 14px;margin-bottom:18px;font-size:0.82rem;color:#7C4A03;line-height:1.5}
+.demo-banner strong{color:#5B3400}
+.password-wrap{position:relative;display:flex;align-items:center}
+.password-wrap .form-input{padding-right:70px}
+.pw-toggle{position:absolute;right:10px;background:transparent;border:none;color:var(--navy);font-family:'Hind',sans-serif;font-size:0.78rem;font-weight:700;cursor:pointer;padding:5px 8px;border-radius:6px;transition:background 0.2s}
+.pw-toggle:hover{background:var(--gray-100);color:var(--saffron)}
+.form-input.is-invalid{border-color:#DC2626;background:#FFF8F8}
+.field-error{font-size:0.78rem;color:#C0392B;margin-top:5px;min-height:16px}
+.remember-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 18px}
+.remember-label{display:inline-flex;align-items:center;gap:8px;font-size:0.86rem;color:var(--gray-600);cursor:pointer;user-select:none}
+.remember-label input{width:16px;height:16px;accent-color:var(--saffron);cursor:pointer}
+.btn-submit{margin-bottom:16px;position:relative}
+.btn-submit[disabled]{opacity:0.78;cursor:not-allowed;transform:none;box-shadow:none}
+.spinner{width:16px;height:16px;border:2.5px solid rgba(255,255,255,0.35);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;display:none}
+.btn-submit.is-loading .spinner{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.demo-status{display:none;background:#F4F8FF;border:1.5px solid #BFDBFE;border-radius:12px;padding:13px 15px;margin-bottom:16px;font-size:0.84rem;color:#1E3A8A;line-height:1.5}
+@media(max-width:520px){.auth-header,.auth-body{padding-left:22px;padding-right:22px}}
 </style>
 </head>
 <body>
@@ -28,20 +46,46 @@
     <div class="auth-header">
       <div class="auth-logo">SAK<span>SHAR</span></div>
       <div class="auth-title">Welcome Back! 👋</div>
-      <div class="auth-subtitle">Login to access your resources</div>
+      <div class="auth-subtitle">Sign in to continue to SAKSHAR</div>
+      <div class="demo-pill">Demo Mode — No Backend</div>
     </div>
     <div class="auth-body">
-      <div class="admin-hint">🛡 <strong>Admin?</strong> Use your admin credentials to access the Admin Panel.</div>
-      <div class="form-error" id="login-error"></div>
-      <div class="form-group">
-        <label class="form-label">Email Address</label>
-        <input type="email" class="form-input" id="login-email" placeholder="yourname@email.com">
+      <div class="demo-banner">
+        <strong>No Backend Connected:</strong> This login page validates your email and password locally for UI demonstration only. Real authentication is not available without a backend server.
       </div>
-      <div class="form-group">
-        <label class="form-label">Password</label>
-        <input type="password" class="form-input" id="login-pass" placeholder="Enter your password">
-      </div>
-      <button class="btn btn-saffron btn-full" onclick="doLogin()" style="margin-bottom:16px">🔑 Login to SAKSHAR</button>
+
+      <div class="form-error" id="login-error" role="alert"></div>
+      <div class="demo-status" id="login-status" role="status"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address *</label>
+          <input type="email" class="form-input" id="login-email" placeholder="yourname@example.com" autocomplete="email" required>
+          <div class="field-error" id="err-login-email"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-pass">Password *</label>
+          <div class="password-wrap">
+            <input type="password" class="form-input" id="login-pass" placeholder="Enter your password" autocomplete="current-password" required minlength="6">
+            <button type="button" class="pw-toggle" id="pw-toggle" onclick="togglePassword()" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <div class="field-error" id="err-login-pass"></div>
+        </div>
+
+        <div class="remember-row">
+          <label class="remember-label" for="remember-me">
+            <input type="checkbox" id="remember-me">
+            Remember me
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-saffron btn-full btn-submit" id="login-submit">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="login-btn-text">🔑 Login to SAKSHAR</span>
+        </button>
+      </form>
+
       <div style="text-align:center;font-size:0.88rem;color:var(--gray-600);margin-bottom:10px">
         New here? <a href="signup.html" style="color:var(--saffron);font-weight:600">Create a Free Account</a>
       </div>
@@ -52,35 +96,110 @@
   </div>
 </div>
 
-<script src="js/shared.js"></script>
+<script src="shared.js"></script>
 <script>
-renderNav('log in');
-document.getElementById('login-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+renderNav('login');
 
-function doLogin(){
+const EMAIL_REGEX=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+let isSubmitting=false;
+
+function togglePassword(){
+  const input=document.getElementById('login-pass');
+  const btn=document.getElementById('pw-toggle');
+  const show=input.type==='password';
+  input.type=show?'text':'password';
+  btn.textContent=show?'Hide':'Show';
+  btn.setAttribute('aria-pressed',String(show));
+  btn.setAttribute('aria-label',show?'Hide password':'Show password');
+}
+
+function setFieldError(id,msg){
+  const input=document.getElementById(id);
+  const errEl=document.getElementById('err-'+id);
+  if(input){
+    if(msg)input.classList.add('is-invalid');
+    else input.classList.remove('is-invalid');
+  }
+  if(errEl)errEl.textContent=msg||'';
+}
+
+function clearMessages(){
+  const err=document.getElementById('login-error');
+  const status=document.getElementById('login-status');
+  err.style.display='none';
+  err.textContent='';
+  status.style.display='none';
+  status.textContent='';
+}
+
+function setLoading(loading){
+  isSubmitting=loading;
+  const btn=document.getElementById('login-submit');
+  const btnText=document.getElementById('login-btn-text');
+  btn.disabled=loading;
+  btn.setAttribute('aria-busy',String(loading));
+  if(loading){
+    btn.classList.add('is-loading');
+    btnText.textContent='Validating...';
+  }else{
+    btn.classList.remove('is-loading');
+    btnText.textContent='🔑 Login to SAKSHAR';
+  }
+}
+
+['login-email','login-pass'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',()=>{
+    setFieldError(id,'');
+    clearMessages();
+  });
+});
+
+document.getElementById('login-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(isSubmitting)return;
+  clearMessages();
+
   const email=document.getElementById('login-email').value.trim();
   const pass=document.getElementById('login-pass').value;
-  const err=document.getElementById('login-error');
-  err.style.display='none';
+  const remember=document.getElementById('remember-me').checked;
 
-  if(!email||!pass){err.textContent='Please fill in all fields.';err.style.display='block';return;}
+  setFieldError('login-email','');
+  setFieldError('login-pass','');
 
-  // Admin check
-  if(email===ADMIN_EMAIL&&pass===ADMIN_PASS){
-    setCurrentUser({fname:'Admin',lname:'SAKSHAR',email:ADMIN_EMAIL,role:'admin'});
-    showToast('✅ Admin login successful!');
-    setTimeout(()=>{window.location.href='admin.html';},900);
+  let firstError='';
+  if(!email){
+    firstError='Email address is required.';
+    setFieldError('login-email',firstError);
+  }else if(!EMAIL_REGEX.test(email)){
+    firstError='Please enter a valid email address (e.g., name@example.com).';
+    setFieldError('login-email',firstError);
+  }
+
+  if(!pass){
+    const msg='Password is required.';
+    setFieldError('login-pass',msg);
+    if(!firstError)firstError=msg;
+  }else if(pass.length<6){
+    const msg='Password must be at least 6 characters.';
+    setFieldError('login-pass',msg);
+    if(!firstError)firstError=msg;
+  }
+
+  if(firstError){
+    const err=document.getElementById('login-error');
+    err.textContent=firstError;
+    err.style.display='block';
     return;
   }
 
-  const users=getUsers();
-  const user=users.find(u=>u.email===email&&u.password===pass);
-  if(!user){err.textContent='Invalid email or password. Please try again.';err.style.display='block';return;}
-
-  setCurrentUser(user);
-  showToast('✅ Welcome back, '+user.fname+'!');
-  setTimeout(()=>{window.location.href='dashboard.html';},900);
-}
+  setLoading(true);
+  setTimeout(()=>{
+    setLoading(false);
+    const status=document.getElementById('login-status');
+    status.textContent='Validation passed for '+email+(remember?' (Remember me checked)':'')+'. Authentication is disabled because no backend server is connected.';
+    status.style.display='block';
+  },650);
+});
 </script>
 </body>
 </html>
