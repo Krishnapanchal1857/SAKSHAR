@@ -25,9 +25,15 @@ body{font-family:'Hind',sans-serif;background:var(--cr);color:var(--nv);min-heig
 .db{width:100%;text-align:left;padding:10px 15px;border:none;background:none;font-family:'Hind',sans-serif;font-size:.85rem;cursor:pointer;transition:all .14s;display:flex;align-items:center;gap:9px;color:var(--g6);border-left:3px solid transparent;line-height:1.3}
 .db:hover{background:var(--sfp);color:var(--sf)}.db.on{background:var(--sfp);color:var(--sf);border-left-color:var(--sf);font-weight:700}
 .main{flex:1;padding:24px 32px;overflow-y:auto;min-width:0}
-.sr{display:flex;align-items:center;gap:9px;background:#fff;border:2px solid var(--g2);border-radius:10px;padding:9px 14px;margin-bottom:16px;transition:border-color .18s}
+.sr{display:flex;align-items:center;gap:9px;background:#fff;border:2px solid var(--g2);border-radius:10px;padding:9px 14px;margin-bottom:12px;transition:border-color .18s}
 .sr:focus-within{border-color:var(--sf)}
 .sr input{flex:1;border:none;outline:none;font-family:'Hind',sans-serif;font-size:.9rem;background:none}
+.filter-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filter-select{flex:1;min-width:170px;padding:9px 12px;border:2px solid var(--g2);border-radius:9px;font-family:'Hind',sans-serif;font-size:.85rem;color:var(--nv);background:#fff;outline:none;cursor:pointer}
+.filter-select:focus{border-color:var(--sf)}
+.clear-btn{padding:9px 16px;border-radius:9px;border:2px solid var(--g2);background:#fff;color:var(--nv);font-family:'Hind',sans-serif;font-size:.84rem;font-weight:700;cursor:pointer;transition:all .18s;white-space:nowrap}
+.clear-btn:hover{border-color:var(--sf);color:var(--sf);background:var(--sfp)}
+.results-bar{font-size:.82rem;color:var(--g6);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .tabs{display:flex;gap:3px;background:var(--g1);border-radius:11px;padding:3px;margin-bottom:22px;flex-wrap:wrap}
 .tab{flex:1;min-width:68px;padding:8px 5px;border:none;background:none;font-family:'Hind',sans-serif;font-size:.77rem;font-weight:600;cursor:pointer;border-radius:8px;transition:all .18s;color:var(--g6);text-align:center;white-space:nowrap}
 .tab.on{background:#fff;color:var(--sf);box-shadow:0 2px 8px rgba(0,0,0,.09)}
@@ -112,7 +118,7 @@ footer span{color:var(--sf);font-weight:700}footer a{color:rgba(255,255,255,.38)
 
 <div class="band">
   <h1>📚 Resources Library</h1>
-  <p>Textbooks • Reference Books • Notes • Practice Papers • Previous Year Papers • Formulas — All Departments</p>
+  <p>Browse subjects, recommended reference books, PYQ info &amp; formulas by department and semester (Catalog Preview)</p>
 </div>
 
 <div class="layout">
@@ -120,18 +126,24 @@ footer span{color:var(--sf);font-weight:700}footer a{color:rgba(255,255,255,.38)
   <div class="main">
     <div class="sr">
       <span style="color:var(--g4);font-size:1.1rem">🔍</span>
-      <input type="text" id="si" placeholder="Search any subject, book, formula..." oninput="doSearch()">
+      <input type="text" id="si" placeholder="Search subjects (e.g., Physics, Data Structures, Pharmacology)..." oninput="doSearch()" aria-label="Search subjects">
       <span id="clr" style="cursor:pointer;color:var(--g4);display:none;font-size:.82rem;font-weight:700;padding:2px 7px;background:var(--g1);border-radius:5px" onclick="clrS()">✕</span>
     </div>
-    <div class="tabs" id="tabsrow">
-      <button class="tab on" onclick="setTab('all',this)">All</button>
-      <button class="tab" onclick="setTab('textbook',this)">📖 Textbooks</button>
-      <button class="tab" onclick="setTab('reference',this)">📚 Reference</button>
-      <button class="tab" onclick="setTab('notes',this)">✏️ Notes</button>
-      <button class="tab" onclick="setTab('practice',this)">📝 Practice</button>
-      <button class="tab" onclick="setTab('pyq',this)">🗂️ PYQ</button>
-      <button class="tab" onclick="setTab('formula',this)" style="color:#7C3AED">🧮 Formulas</button>
+    <div class="filter-controls">
+      <select class="filter-select" id="dept-filter" onchange="setDept(this.value)" aria-label="Filter by department"></select>
+      <select class="filter-select" id="sem-filter" onchange="setSem(this.value)" aria-label="Filter by semester"></select>
+      <button type="button" class="clear-btn" id="clear-filters-btn" onclick="clearFilters()">✕ Clear Filters</button>
     </div>
+    <div class="tabs" id="tabsrow">
+      <button class="tab on" data-tab="all" onclick="setTab('all',this)">All Types</button>
+      <button class="tab" data-tab="textbook" onclick="setTab('textbook',this)">📖 Textbooks</button>
+      <button class="tab" data-tab="reference" onclick="setTab('reference',this)">📚 Reference</button>
+      <button class="tab" data-tab="notes" onclick="setTab('notes',this)">✏️ Notes</button>
+      <button class="tab" data-tab="practice" onclick="setTab('practice',this)">📝 Practice</button>
+      <button class="tab" data-tab="pyq" onclick="setTab('pyq',this)">🗂️ PYQ</button>
+      <button class="tab" data-tab="formula" onclick="setTab('formula',this)" style="color:#7C3AED">🧮 Formulas</button>
+    </div>
+    <div class="results-bar" id="results-bar"></div>
     <div id="out"></div>
   </div>
 </div>
@@ -447,44 +459,129 @@ var FORMULAS={
 };
 
 // ═══════════════════════ STATE ═══════════════════════
-var dept='12sci', tab='all', sq='';
+var dept='all', semFilter='', tab='all', sq='';
 (function(){
   if(U&&U.dept){
     var keys=Object.keys(SEMS);
-    var found=keys.find(function(k){return k===U.dept||k.includes(U.dept)});
+    var found=keys.find(function(k){return k===U.dept||k.includes(U.dept);});
     if(found)dept=found;
   }
+  var h=(window.location.hash||'').replace('#','').toLowerCase();
+  var hashMap={textbooks:'textbook',textbook:'textbook',reference:'reference',notes:'notes',practice:'practice',pyq:'pyq',formulas:'formula',formula:'formula'};
+  if(hashMap[h])tab=hashMap[h];
 })();
 
-// ═══════════════════════ SIDEBAR ═══════════════════════
+function esc(str){
+  return String(str||'').replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+// ═══════════════════════ SIDEBAR & FILTERS ═══════════════════════
 function buildSB(){
   var sb=document.getElementById('sb');
   sb.innerHTML='<div class="sb-hd">🎓 Departments</div>';
+
+  var allBtn=document.createElement('button');
+  allBtn.className='db'+(dept==='all'?' on':'');
+  allBtn.id='db-all';
+  allBtn.textContent='🌐 All Departments';
+  allBtn.onclick=function(){setDept('all');};
+  sb.appendChild(allBtn);
+
+  var df=document.getElementById('dept-filter');
+  df.innerHTML='<option value="all">All Departments</option>';
+
   DEPTS.forEach(function(d){
     var btn=document.createElement('button');
     btn.className='db'+(d.id===dept?' on':'');
     btn.id='db-'+d.id;
-    btn.innerHTML=d.icon+' '+d.label;
+    btn.textContent=d.icon+' '+d.label;
     btn.onclick=(function(id){return function(){setDept(id);};})(d.id);
     sb.appendChild(btn);
+
+    var opt=document.createElement('option');
+    opt.value=d.id;
+    opt.textContent=d.icon+' '+d.label;
+    df.appendChild(opt);
+  });
+  df.value=dept;
+  populateSemFilter();
+  syncTabUI();
+}
+
+function populateSemFilter(){
+  var sf=document.getElementById('sem-filter');
+  var semSet={};
+  var targetDepts=dept==='all'?Object.keys(SEMS):[dept];
+  targetDepts.forEach(function(dId){
+    Object.keys(SEMS[dId]||{}).forEach(function(s){semSet[s]=true;});
+  });
+  var semList=Object.keys(semSet);
+  sf.innerHTML='<option value="">All Semesters / Streams</option>';
+  semList.forEach(function(s){
+    var opt=document.createElement('option');
+    opt.value=s;
+    opt.textContent=s;
+    sf.appendChild(opt);
+  });
+  if(semFilter&&!semSet[semFilter])semFilter='';
+  sf.value=semFilter;
+}
+
+function syncTabUI(){
+  document.querySelectorAll('#tabsrow .tab').forEach(function(b){
+    b.classList.toggle('on',b.getAttribute('data-tab')===tab);
   });
 }
+
 function setDept(id){
-  dept=id;sq='';
-  var si=document.getElementById('si');if(si)si.value='';
-  document.getElementById('clr').style.display='none';
+  dept=id||'all';
   document.querySelectorAll('.db').forEach(function(b){b.classList.remove('on');});
-  var b=document.getElementById('db-'+id);if(b)b.classList.add('on');
+  var b=document.getElementById('db-'+dept);if(b)b.classList.add('on');
+  var df=document.getElementById('dept-filter');if(df)df.value=dept;
+  populateSemFilter();
   render();
 }
+
+function setSem(val){
+  semFilter=val||'';
+  render();
+}
+
 function setTab(t,el){
   tab=t;
-  document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});
-  el.classList.add('on');
+  syncTabUI();
   render();
 }
-function doSearch(){sq=document.getElementById('si').value.toLowerCase().trim();document.getElementById('clr').style.display=sq?'inline':'none';render();}
-function clrS(){document.getElementById('si').value='';sq='';document.getElementById('clr').style.display='none';render();}
+
+function doSearch(){
+  sq=document.getElementById('si').value.toLowerCase().trim();
+  document.getElementById('clr').style.display=sq?'inline':'none';
+  render();
+}
+
+function clrS(){
+  document.getElementById('si').value='';
+  sq='';
+  document.getElementById('clr').style.display='none';
+  render();
+}
+
+function clearFilters(){
+  sq='';
+  dept='all';
+  semFilter='';
+  tab='all';
+  document.getElementById('si').value='';
+  document.getElementById('clr').style.display='none';
+  document.querySelectorAll('.db').forEach(function(b){b.classList.remove('on');});
+  var allB=document.getElementById('db-all');if(allB)allB.classList.add('on');
+  document.getElementById('dept-filter').value='all';
+  populateSemFilter();
+  syncTabUI();
+  render();
+}
 
 // ═══════════════════════ TYPE META ═══════════════════════
 var TM={
@@ -497,78 +594,131 @@ var TM={
 };
 
 // ═══════════════════════ RENDER ═══════════════════════
-function render(){
-  var dInfo=DEPTS.find(function(d){return d.id===dept;})||DEPTS[0];
-  var sems=SEMS[dept]||{};
-  var out=document.getElementById('out');
+function getActiveDepts(){
+  return dept==='all'?DEPTS:DEPTS.filter(function(d){return d.id===dept;});
+}
 
-  // dept hero
-  var semCount=Object.keys(sems).length;
-  var subCount=Object.values(sems).reduce(function(a,v){return a+v.length;},0);
-  var html='<div class="dh"><div class="dh-ic" style="background:'+dInfo.bg+'">'+dInfo.icon+'</div>'+
-    '<div><div class="dh-tt">'+dInfo.label+'</div><div class="dh-su">'+semCount+' Semesters/Streams  •  '+subCount+' Subjects  •  Textbooks, Notes, PYQ, Formulas & More</div></div></div>';
+function render(){
+  var activeDepts=getActiveDepts();
+  var out=document.getElementById('out');
+  var resultsBar=document.getElementById('results-bar');
+
+  var html='';
+  if(dept==='all'){
+    var totalSems=0, totalSubs=0;
+    activeDepts.forEach(function(d){
+      var s=SEMS[d.id]||{};
+      totalSems+=Object.keys(s).length;
+      totalSubs+=Object.values(s).reduce(function(a,v){return a+v.length;},0);
+    });
+    html+='<div class="dh"><div class="dh-ic" style="background:var(--sfp)">🌐</div>'+
+      '<div><div class="dh-tt">All Departments</div><div class="dh-su">'+activeDepts.length+' Departments  •  '+totalSems+' Semesters/Streams  •  '+totalSubs+' Subjects</div></div></div>';
+  }else{
+    var dInfo=activeDepts[0]||DEPTS[0];
+    var sems=SEMS[dInfo.id]||{};
+    var semCount=Object.keys(sems).length;
+    var subCount=Object.values(sems).reduce(function(a,v){return a+v.length;},0);
+    html+='<div class="dh"><div class="dh-ic" style="background:'+dInfo.bg+'">'+dInfo.icon+'</div>'+
+      '<div><div class="dh-tt">'+dInfo.label+'</div><div class="dh-su">'+semCount+' Semesters/Streams  •  '+subCount+' Subjects  •  Catalog Preview</div></div></div>';
+  }
 
   if(tab==='formula'){
-    html+=renderFormulas(dInfo,sems);
-    out.innerHTML=html;return;
+    var fRes=renderFormulas(activeDepts);
+    resultsBar.textContent=fRes.count+' matching subject'+(fRes.count===1?'':'s')+' in Formula Bank';
+    html+=fRes.html;
+    out.innerHTML=html;
+    return;
   }
 
   var types=tab==='all'?['textbook','reference','notes','practice','pyq']:[tab];
   var any=false;
+  var matchedSubjects=0;
 
-  Object.keys(sems).forEach(function(sem){
-    var subs=sems[sem];
-    var filtered=sq?subs.filter(function(s){return s.toLowerCase().indexOf(sq)>=0;}):subs;
-    if(!filtered.length)return;
-    types.forEach(function(type){
-      var m=TM[type];
-      var cards=filtered.map(function(sub){return makeCard(sub,type,dInfo);}).join('');
-      any=true;
-      html+='<div class="sblock"><div class="shd"><span>'+m.icon+'</span><span class="sttl">'+sem+' — '+m.lbl+'s</span><span class="sct">'+filtered.length+' resources</span></div><div class="grid">'+cards+'</div></div>';
+  activeDepts.forEach(function(dInfo){
+    var sems=SEMS[dInfo.id]||{};
+    Object.keys(sems).forEach(function(sem){
+      if(semFilter&&sem!==semFilter)return;
+      var subs=sems[sem];
+      var filtered=sq?subs.filter(function(s){return s.toLowerCase().indexOf(sq)>=0;}):subs;
+      if(!filtered.length)return;
+      matchedSubjects+=filtered.length;
+      var semHeading=(dept==='all'?dInfo.label+' — ':'')+sem;
+      types.forEach(function(type){
+        var m=TM[type];
+        var cards=filtered.map(function(sub){return makeCard(sub,type,dInfo);}).join('');
+        any=true;
+        html+='<div class="sblock"><div class="shd"><span>'+m.icon+'</span><span class="sttl">'+esc(semHeading)+' — '+m.lbl+'s</span><span class="sct">'+filtered.length+' item'+(filtered.length===1?'':'s')+'</span></div><div class="grid">'+cards+'</div></div>';
+      });
     });
   });
 
-  if(!any)html+='<div class="empty"><div class="ei">🔍</div><div style="font-size:1rem;font-weight:700;color:var(--nv);margin-bottom:6px">No results for "'+sq+'"</div><div style="font-size:.84rem">Try different keywords or switch department</div></div>';
+  resultsBar.textContent=any
+    ? ('Showing '+matchedSubjects+' matching subject'+(matchedSubjects===1?'':'s')+(semFilter?' in '+semFilter:''))
+    : '0 matching results';
+
+  if(!any){
+    html+='<div class="empty"><div class="ei">🔍</div>'+
+      '<div style="font-size:1.05rem;font-weight:700;color:var(--nv);margin-bottom:6px">No results found'+(sq?' for "'+esc(sq)+'"':'')+'</div>'+
+      '<div style="font-size:.86rem;margin-bottom:16px">No subjects matched your current search and filter selection. Try clearing filters or searching a different keyword.</div>'+
+      '<button type="button" class="clear-btn" onclick="clearFilters()">✕ Clear Filters</button></div>';
+  }
   out.innerHTML=html;
 }
 
 function makeCard(sub,type,dInfo){
   var m=TM[type];
-  var au=type==='textbook'?'University Prescribed Textbook':type==='reference'?(REFS[sub]?REFS[sub][0]:'Standard Reference Book'):type==='notes'?'SAKSHAR Community Notes — PDF/IMG':type==='practice'?'SAKSHAR — 50+ MCQ + Short + Long Q':PYQ[dept]||'University Board Papers';
-  var ss=sub.replace(/'/g,'&#39;').replace(/"/g,'&quot;');
-  return '<div class="rc">'+
+  var au=type==='textbook'?'Syllabus Textbook Reference':type==='reference'?(REFS[sub]?REFS[sub][0]:'Recommended Reference Book'):type==='notes'?'Community Notes Topic':type==='practice'?'Practice Question Topics':PYQ[dInfo.id]||'University Exam Board';
+  var ss=sub.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+  return '<div class="rc" onclick="openViewer(\''+ss+'\',\''+type+'\',\''+dInfo.id+'\')">'+
     '<div class="rc-top"><div class="rc-ic" style="background:'+m.ibg+'">'+m.icon+'</div>'+
-    '<div style="flex:1;min-width:0"><div class="rc-nm">'+sub+'</div><div class="rc-au" title="'+au+'">'+au+'</div></div></div>'+
+    '<div style="flex:1;min-width:0"><div class="rc-nm">'+esc(sub)+'</div><div class="rc-au" title="'+esc(au)+'">'+esc(au)+'</div></div></div>'+
     '<div style="display:flex;align-items:center;justify-content:space-between">'+
     '<span class="rtag" style="background:'+m.tbg+';color:'+m.itc+'">'+m.lbl+'</span>'+
-    '<span style="font-size:.67rem;color:var(--g4)">'+(type==='pyq'?'2015–2024':type==='practice'?'With Ans Key':type==='notes'?'PDF/IMG':'PDF')+'</span></div>'+
+    '<span style="font-size:.67rem;color:var(--g4)">Catalog Info</span></div>'+
     '<div class="rc-acts">'+
-    '<button class="rcb dl" onclick="event.stopPropagation();dlTap(\''+ss+'\')">⬇ Download</button>'+
-    '<button class="rcb vw" onclick="event.stopPropagation();openViewer(\''+ss+'\',\''+type+'\')">👁 View</button>'+
+    '<button type="button" class="rcb vw" onclick="event.stopPropagation();openViewer(\''+ss+'\',\''+type+'\',\''+dInfo.id+'\')">👁 View Details</button>'+
     '</div></div>';
 }
 
-function renderFormulas(dInfo,sems){
-  var allSubs=[];
-  Object.values(sems).forEach(function(s){allSubs=allSubs.concat(s);});
-  var filtered=sq?allSubs.filter(function(s){return s.toLowerCase().indexOf(sq)>=0;}):allSubs;
+function renderFormulas(activeDepts){
+  var allEntries=[];
+  var seen={};
+  activeDepts.forEach(function(dInfo){
+    var sems=SEMS[dInfo.id]||{};
+    Object.keys(sems).forEach(function(sem){
+      if(semFilter&&sem!==semFilter)return;
+      sems[sem].forEach(function(sub){
+        if(sq&&sub.toLowerCase().indexOf(sq)<0)return;
+        if(!seen[sub]){seen[sub]=true;allEntries.push(sub);}
+      });
+    });
+  });
 
-  var withFormulas=filtered.filter(function(s){return FORMULAS[s]&&FORMULAS[s].length;});
-  var withoutFormulas=filtered.filter(function(s){return !FORMULAS[s]||!FORMULAS[s].length;});
+  var withFormulas=allEntries.filter(function(s){return FORMULAS[s]&&FORMULAS[s].length;});
+  var withoutFormulas=allEntries.filter(function(s){return !FORMULAS[s]||!FORMULAS[s].length;});
 
-  if(!filtered.length)return'<div class="empty"><div class="ei">🔍</div><p>No subjects match "'+sq+'"</p></div>';
+  if(!allEntries.length){
+    return {
+      count:0,
+      html:'<div class="empty"><div class="ei">🔍</div>'+
+        '<div style="font-size:1.05rem;font-weight:700;color:var(--nv);margin-bottom:6px">No formula subjects found'+(sq?' for "'+esc(sq)+'"':'')+'</div>'+
+        '<div style="font-size:.86rem;margin-bottom:16px">Try clearing your filters or selecting another semester or department.</div>'+
+        '<button type="button" class="clear-btn" onclick="clearFilters()">✕ Clear Filters</button></div>'
+    };
+  }
 
+  var label=dept==='all'?'All Departments':(activeDepts[0]?activeDepts[0].label:'');
   var html='<div style="background:#FFF0F7;border-radius:11px;padding:14px 18px;margin-bottom:20px;border:1.5px solid #FCE7F3">'+
-    '<div style="font-family:\'Baloo 2\',cursive;font-size:1rem;font-weight:700;color:#DB2777;margin-bottom:4px">🧮 Formula Bank — '+dInfo.label+'</div>'+
-    '<div style="font-size:.82rem;color:#9D174D">Click any card to expand. Use formulas during study & revision. '+withFormulas.length+' subjects with formulas available.</div></div>';
+    '<div style="font-family:\'Baloo 2\',cursive;font-size:1rem;font-weight:700;color:#DB2777;margin-bottom:4px">🧮 Formula Bank — '+esc(label)+'</div>'+
+    '<div style="font-size:.82rem;color:#9D174D">'+withFormulas.length+' subject'+(withFormulas.length===1?'':'s')+' with formulas available.</div></div>';
 
   if(withFormulas.length){
     html+='<div class="fgrid">';
     withFormulas.forEach(function(sub){
       var fms=FORMULAS[sub];
-      html+='<div class="fcard"><div class="fcard-hd">🧪 '+sub+'<span style="margin-left:auto;font-size:.68rem;background:#FFF0F7;color:#DB2777;padding:2px 8px;border-radius:10px;font-weight:700">'+fms.length+' formulas</span></div>';
+      html+='<div class="fcard"><div class="fcard-hd">🧪 '+esc(sub)+'<span style="margin-left:auto;font-size:.68rem;background:#FFF0F7;color:#DB2777;padding:2px 8px;border-radius:10px;font-weight:700">'+fms.length+' formulas</span></div>';
       fms.forEach(function(f){
-        html+='<div class="formula"><span class="fn">'+f.name+':</span> '+f.eq+'<span class="fd">'+f.desc+'</span></div>';
+        html+='<div class="formula"><span class="fn">'+esc(f.name)+':</span> '+esc(f.eq)+'<span class="fd">'+esc(f.desc)+'</span></div>';
       });
       html+='</div>';
     });
@@ -577,82 +727,75 @@ function renderFormulas(dInfo,sems){
 
   if(withoutFormulas.length){
     html+='<div style="margin-top:22px;background:var(--g1);border-radius:10px;padding:14px 18px">'+
-      '<div style="font-size:.74rem;font-weight:700;color:var(--g4);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">More Subjects (Formulas Coming Soon)</div>'+
+      '<div style="font-size:.74rem;font-weight:700;color:var(--g4);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">Other Matching Subjects (No Formulas Listed Yet)</div>'+
       '<div style="display:flex;flex-wrap:wrap;gap:7px">';
-    withoutFormulas.forEach(function(s){html+='<span style="background:#fff;border:1.5px solid var(--g2);border-radius:7px;padding:5px 11px;font-size:.8rem;color:var(--g6)">'+s+'</span>';});
+    withoutFormulas.forEach(function(s){html+='<span style="background:#fff;border:1.5px solid var(--g2);border-radius:7px;padding:5px 11px;font-size:.8rem;color:var(--g6)">'+esc(s)+'</span>';});
     html+='</div></div>';
   }
-  return html;
+  return {count:allEntries.length,html:html};
 }
 
 // ═══════════════════════ VIEWER ═══════════════════════
-function openViewer(sub,type){
-  var dInfo=DEPTS.find(function(d){return d.id===dept;})||DEPTS[0];
+function openViewer(sub,type,deptId){
+  var targetDept=deptId||(dept==='all'?'12sci':dept);
+  var dInfo=DEPTS.find(function(d){return d.id===targetDept;})||DEPTS[0];
   var m=TM[type];
   var refs=REFS[sub]||[];
   var fms=FORMULAS[sub]||[];
 
-  document.getElementById('vttl').innerHTML=m.icon+' '+sub;
+  document.getElementById('vttl').textContent=m.icon+' '+sub;
 
   var body=
     '<div class="info-grid">'+
-    '<div class="ib"><div class="il">Department</div><div class="iv">'+dInfo.icon+' '+dInfo.label+'</div></div>'+
+    '<div class="ib"><div class="il">Department</div><div class="iv">'+dInfo.icon+' '+esc(dInfo.label)+'</div></div>'+
     '<div class="ib"><div class="il">Resource Type</div><div class="iv">'+m.icon+' '+m.lbl+'</div></div>'+
-    '<div class="ib"><div class="il">Subject</div><div class="iv">'+sub+'</div></div>'+
-    '<div class="ib"><div class="il">Availability</div><div class="iv" style="color:#059669">✅ Available</div></div>'+
+    '<div class="ib"><div class="il">Subject</div><div class="iv">'+esc(sub)+'</div></div>'+
+    '<div class="ib"><div class="il">File Status</div><div class="iv" style="color:#B45309">📋 Catalog Info Only (No File Hosted)</div></div>'+
     '</div>';
 
   if(type==='reference'&&refs.length){
     body+='<div class="book-list"><h4>📚 Recommended Reference Books</h4>';
-    refs.forEach(function(r,i){body+='<div class="book-item"><span style="background:var(--sf);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.69rem;font-weight:700;flex-shrink:0">'+(i+1)+'</span>'+r+'</div>';});
+    refs.forEach(function(r,i){body+='<div class="book-item"><span style="background:var(--sf);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.69rem;font-weight:700;flex-shrink:0">'+(i+1)+'</span>'+esc(r)+'</div>';});
     body+='</div>';
   }
 
   if(type==='textbook'){
     body+='<div style="background:#EBF3FF;border-radius:10px;padding:13px;margin-bottom:14px">'+
-      '<div style="font-weight:700;color:#1E40AF;margin-bottom:7px;font-size:.87rem">📖 About This Textbook</div>'+
-      '<p style="font-size:.83rem;color:#1E3A8A;line-height:1.6">This is the university-prescribed textbook for <strong>'+sub+'</strong>. It covers the complete syllabus as per the latest curriculum. PDF edition includes all chapters, exercises, and solved examples.</p>'+
+      '<div style="font-weight:700;color:#1E40AF;margin-bottom:7px;font-size:.87rem">📖 About This Textbook Entry</div>'+
+      '<p style="font-size:.83rem;color:#1E3A8A;line-height:1.6">Catalog listing for <strong>'+esc(sub)+'</strong> under '+esc(dInfo.label)+'.</p>'+
       '</div>';
   }
 
   if(type==='pyq'){
-    body+='<div class="pyq-box"><strong>🗂️ PYQ Source Board:</strong><br>'+PYQ[dept]+'<br><br>'+
-      '<strong>What\'s Included:</strong> 10 years of board exam papers with solutions. Repeated important questions highlighted. Trend analysis by topic.</div>';
+    body+='<div class="pyq-box"><strong>🗂️ Exam Board Info:</strong><br>'+esc(PYQ[targetDept]||'University Exam Board')+'</div>';
   }
 
   if(type==='notes'){
     body+='<div style="background:#EDFAF2;border-radius:10px;padding:13px;margin-bottom:14px">'+
-      '<div style="font-weight:700;color:#065F46;margin-bottom:6px;font-size:.87rem">✏️ Community Notes Info</div>'+
-      '<p style="font-size:.83rem;color:#064E3B;line-height:1.6">Notes for <strong>'+sub+'</strong> are contributed by SAKSHAR students. Includes: chapter summaries, important definitions, key derivations, and exam-relevant points.</p>'+
-      '<a href="notes.html" style="display:inline-block;margin-top:10px;background:#059669;color:#fff;padding:7px 14px;border-radius:7px;font-size:.8rem;font-weight:700;text-decoration:none">📤 Share Your Notes</a>'+
+      '<div style="font-weight:700;color:#065F46;margin-bottom:6px;font-size:.87rem">✏️ Notes Catalog Entry</div>'+
+      '<p style="font-size:.83rem;color:#064E3B;line-height:1.6">Browse or submit local demo notes in the Notes page.</p>'+
+      '<a href="notes.html" style="display:inline-block;margin-top:10px;background:#059669;color:#fff;padding:7px 14px;border-radius:7px;font-size:.8rem;font-weight:700;text-decoration:none">Go to Notes Page</a>'+
       '</div>';
   }
 
   if(type==='practice'){
     body+='<div style="background:#F3EEFF;border-radius:10px;padding:13px;margin-bottom:14px">'+
-      '<div style="font-weight:700;color:#7C3AED;margin-bottom:6px;font-size:.87rem">📝 Practice Paper Details</div>'+
-      '<ul style="font-size:.83rem;color:#4C1D95;line-height:1.9;padding-left:18px">'+
-      '<li>50+ Questions: MCQ + Short Answer + Long Answer</li>'+
-      '<li>Complete Answer Key Provided</li>'+
-      '<li>Difficulty: Easy → Medium → Hard progression</li>'+
-      '<li>Topics: As per latest university exam pattern</li>'+
-      '</ul></div>';
+      '<div style="font-weight:700;color:#7C3AED;margin-bottom:6px;font-size:.87rem">📝 Practice Paper Entry</div>'+
+      '<p style="font-size:.83rem;color:#4C1D95;line-height:1.6">Catalog entry for <strong>'+esc(sub)+'</strong> practice questions.</p></div>';
   }
 
   if(fms.length){
     body+='<div class="formula-viewer" style="margin-bottom:14px">'+
-      '<div style="font-size:.74rem;font-weight:700;color:var(--g4);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">🧮 Key Formulas for '+sub+'</div>';
+      '<div style="font-size:.74rem;font-weight:700;color:var(--g4);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">🧮 Key Formulas for '+esc(sub)+'</div>';
     fms.forEach(function(f){
-      body+='<div class="fv-item"><div class="fv-nm">'+f.name+'</div><div class="fv-eq">'+f.eq+'</div><div class="fv-desc">'+f.desc+'</div></div>';
+      body+='<div class="fv-item"><div class="fv-nm">'+esc(f.name)+'</div><div class="fv-eq">'+esc(f.eq)+'</div><div class="fv-desc">'+esc(f.desc)+'</div></div>';
     });
     body+='</div>';
   }
 
   body+='<div class="access-box">'+
-    '<h4>📥 Access This Resource</h4>'+
-    '<p>Connect a backend server (Node.js + MongoDB) to serve real PDF files. In this demo, download & view are simulated.</p>'+
-    '<button class="abtn dl" onclick="dlTap(\''+sub.replace(/'/g,'').substring(0,30)+'\');closeV()">⬇ Download PDF</button>'+
-    '<button class="abtn vw" onclick="toast(\'👁 Opening viewer...\');closeV()">🔗 Open in New Tab</button>'+
+    '<h4>ℹ️ No Downloadable File Attached</h4>'+
+    '<p style="margin-bottom:0">There is no backend or file server connected yet, so PDF files are not hosted for download.</p>'+
     '</div>';
 
   document.getElementById('vbody').innerHTML=body;
@@ -660,7 +803,6 @@ function openViewer(sub,type){
 }
 
 function closeV(){document.getElementById('vov').classList.remove('open');}
-function dlTap(s){toast('📥 Download started: '+s.substring(0,38));}
 
 var _tt;
 function toast(msg){
