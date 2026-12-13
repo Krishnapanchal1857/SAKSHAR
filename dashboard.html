@@ -9,24 +9,58 @@
 .welcome-banner{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);border-radius:20px;padding:34px 38px;display:flex;align-items:center;gap:28px;margin-bottom:36px;position:relative;overflow:hidden}
 .welcome-banner::before{content:'';position:absolute;right:-30px;top:-30px;width:220px;height:220px;border-radius:50%;background:rgba(255,107,0,0.1)}
 .wb-av{width:68px;height:68px;border-radius:50%;background:var(--saffron);display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',cursive;font-size:1.7rem;font-weight:800;color:white;flex-shrink:0;border:3px solid rgba(255,255,255,0.18);position:relative;z-index:1}
-.wb-text{position:relative;z-index:1}
-.wb-greet{font-size:0.75rem;color:rgba(255,255,255,0.45);letter-spacing:1px;text-transform:uppercase}
-.wb-name{font-family:'Baloo 2',cursive;font-size:1.7rem;font-weight:800;color:white;line-height:1.1;margin:3px 0}
-.wb-dept{font-size:0.85rem;color:rgba(255,255,255,0.45)}
+.wb-text{position:relative;z-index:1;min-width:0}
+.wb-greet{font-size:0.75rem;color:rgba(255,255,255,0.55);letter-spacing:1px;text-transform:uppercase}
+.wb-name{font-family:'Baloo 2',cursive;font-size:1.7rem;font-weight:800;color:white;line-height:1.15;margin:3px 0}
+.wb-dept{font-size:0.85rem;color:rgba(255,255,255,0.65)}
 .wb-actions{margin-left:auto;display:flex;gap:10px;position:relative;z-index:1;flex-wrap:wrap}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:36px}
-.stat-card{background:white;border-radius:var(--radius);padding:22px;border:1.5px solid var(--gray-200);transition:all 0.2s}
-.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.stat-icon{font-size:1.7rem;margin-bottom:10px}
-.stat-num{font-family:'Baloo 2',cursive;font-size:1.9rem;font-weight:800;color:var(--navy);line-height:1}
-.stat-label{font-size:0.78rem;color:var(--gray-400);margin-top:3px}
-.quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-top:18px}
+.btn-banner-ghost{font-size:0.85rem;padding:10px 18px;background:rgba(255,255,255,0.1);color:white;border:1px solid rgba(255,255,255,0.22)}
+.btn-banner-ghost:hover{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.4)}
+.btn-banner-logout{font-size:0.85rem;padding:10px 18px;background:rgba(220,38,38,0.18);color:#FFD6D6;border:1px solid rgba(248,113,113,0.4)}
+.btn-banner-logout:hover{background:rgba(220,38,38,0.32);color:white;border-color:#F87171}
+
+.section-block{margin-top:40px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.section-title{font-family:'Baloo 2',cursive;font-size:1.35rem;font-weight:700;color:var(--navy);margin:0}
+
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
 .quick-card{background:white;border-radius:var(--radius);padding:22px 16px;border:1.5px solid var(--gray-200);cursor:pointer;text-align:center;transition:all 0.2s;text-decoration:none;display:block}
 .quick-card:hover{border-color:var(--saffron);background:var(--saffron-pale);transform:translateY(-2px);box-shadow:var(--shadow)}
 .qc-icon{font-size:1.9rem;margin-bottom:8px}
-.qc-label{font-weight:700;font-size:0.87rem;color:var(--navy)}
-.notice-card{background:white;border-radius:12px;padding:16px 18px;border:1.5px solid var(--gray-200);border-left-width:4px;margin-bottom:10px}
-@media(max-width:900px){.content{padding:24px 18px}.stats-grid{grid-template-columns:repeat(2,1fr)}.welcome-banner{flex-wrap:wrap}.wb-actions{margin-left:0;width:100%}}
+.qc-label{font-weight:700;font-size:0.9rem;color:var(--navy)}
+.qc-desc{font-size:0.76rem;color:var(--gray-400);margin-top:4px}
+
+.dash-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;margin-top:40px;align-items:start}
+.panel-card{background:white;border-radius:var(--radius);padding:24px;border:1.5px solid var(--gray-200)}
+.panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--gray-200)}
+.panel-title{font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:700;color:var(--navy);margin:0}
+
+.profile-header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.profile-av{width:54px;height:54px;border-radius:50%;background:var(--saffron);color:white;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;flex-shrink:0}
+.profile-meta-name{font-family:'Baloo 2',cursive;font-size:1.15rem;font-weight:700;color:var(--navy);line-height:1.2}
+.profile-meta-sub{font-size:0.84rem;color:var(--gray-600);margin-top:2px}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.profile-item{background:var(--cream);border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:12px 14px}
+.profile-label{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.6px;color:var(--gray-400);font-weight:600;margin-bottom:4px}
+.profile-value{font-size:0.9rem;color:var(--navy);font-weight:600;word-break:break-word}
+.profile-actions{margin-top:20px;padding-top:16px;border-top:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.empty-stack{display:flex;flex-direction:column;gap:16px}
+.empty-state{background:var(--cream);border:1.5px dashed var(--gray-200);border-radius:var(--radius);padding:26px 22px;text-align:center}
+.empty-icon{font-size:2rem;margin-bottom:8px}
+.empty-title{font-family:'Baloo 2',cursive;font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.empty-desc{font-size:0.84rem;color:var(--gray-600);line-height:1.55;max-width:360px;margin:0 auto 14px}
+.empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-sm{font-size:0.82rem;padding:8px 16px}
+
+.activity-list{display:flex;flex-direction:column;gap:10px}
+.activity-item{background:var(--cream);border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.activity-title{font-weight:600;font-size:0.88rem;color:var(--navy)}
+.activity-sub{font-size:0.78rem;color:var(--gray-600);margin-top:2px}
+
+.unauth-state{background:white;border-radius:20px;border:1.5px solid var(--gray-200);padding:48px 28px;text-align:center;max-width:520px;margin:20px auto}
+@media(max-width:960px){.dash-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.content{padding:24px 18px}.welcome-banner{flex-wrap:wrap}.wb-actions{margin-left:0;width:100%}.profile-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -34,81 +68,370 @@
   <a href="index.html" class="nav-logo">SAK<span>SHAR</span></a>
   <div id="main-nav-links" class="nav-links"></div>
 </nav>
+
 <div class="page-wrap">
   <div class="page-band" data-bg="DASHBOARD">
     <div class="page-band-title">📊 My Dashboard</div>
-    <div class="page-band-sub">Your personalized SAKSHAR learning hub</div>
+    <div class="page-band-sub">Your SAKSHAR learning hub, profile, and shortcuts</div>
   </div>
-  <div class="content">
-    <!-- Welcome Banner -->
-    <div class="welcome-banner">
-      <div class="wb-av" id="wb-av">S</div>
-      <div class="wb-text">
-        <div class="wb-greet">Good Day,</div>
-        <div class="wb-name" id="wb-name">Student</div>
-        <div class="wb-dept" id="wb-dept">Loading...</div>
+
+  <div class="content" id="dashboard-root">
+    <!-- Authenticated Dashboard -->
+    <div id="auth-dashboard" style="display:none">
+      <!-- Welcome Banner -->
+      <div class="welcome-banner">
+        <div class="wb-av" id="wb-av">?</div>
+        <div class="wb-text">
+          <div class="wb-greet">Welcome back</div>
+          <div class="wb-name" id="wb-name"></div>
+          <div class="wb-dept" id="wb-dept"></div>
+        </div>
+        <div class="wb-actions">
+          <a href="resources.html" class="btn btn-saffron" style="font-size:0.85rem;padding:10px 18px">📚 Resources</a>
+          <a href="notes.html" class="btn btn-banner-ghost">📝 Notes</a>
+          <a href="feedback.html" class="btn btn-banner-ghost">💬 Feedback</a>
+          <button type="button" class="btn btn-banner-logout" onclick="openLogoutModal()">🚪 Logout</button>
+        </div>
       </div>
-      <div class="wb-actions">
-        <a href="resources.html" class="btn btn-saffron" style="font-size:0.85rem;padding:10px 18px">📚 Resources</a>
-        <a href="smriti.html" class="btn btn-outline" style="font-size:0.85rem;padding:10px 18px;border-color:rgba(255,255,255,0.3);color:white">🤖 SMRITI AI</a>
-        <a href="notes.html" class="btn" style="font-size:0.85rem;padding:10px 18px;background:rgba(255,255,255,0.1);color:white;border:1px solid rgba(255,255,255,0.2)">📝 Notes</a>
+
+      <!-- Primary Navigation & Quick Access -->
+      <div class="reveal">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Navigation</div>
+            <h3 class="section-title">Explore SAKSHAR</h3>
+          </div>
+        </div>
+        <div class="quick-grid">
+          <a href="resources.html" class="quick-card">
+            <div class="qc-icon">📚</div>
+            <div class="qc-label">Resources</div>
+            <div class="qc-desc">Textbooks, PYQs &amp; papers</div>
+          </a>
+          <a href="notes.html" class="quick-card">
+            <div class="qc-icon">📝</div>
+            <div class="qc-label">Notes</div>
+            <div class="qc-desc">Browse &amp; upload notes</div>
+          </a>
+          <a href="feedback.html" class="quick-card">
+            <div class="qc-icon">💬</div>
+            <div class="qc-label">Feedback</div>
+            <div class="qc-desc">Share suggestions</div>
+          </a>
+          <a href="smriti.html" class="quick-card">
+            <div class="qc-icon">🤖</div>
+            <div class="qc-label">SMRITI AI</div>
+            <div class="qc-desc">Ask study questions</div>
+          </a>
+          <a href="resources.html#textbooks" class="quick-card">
+            <div class="qc-icon">📖</div>
+            <div class="qc-label">Textbooks</div>
+            <div class="qc-desc">Subject-wise books</div>
+          </a>
+          <a href="resources.html#pyq" class="quick-card">
+            <div class="qc-icon">🗂️</div>
+            <div class="qc-label">PYQ Papers</div>
+            <div class="qc-desc">Previous year papers</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Profile & Empty States Grid -->
+      <div class="dash-grid">
+        <!-- Profile Section -->
+        <section class="panel-card reveal" id="profile-section" aria-labelledby="profile-heading">
+          <div class="panel-header">
+            <div>
+              <div class="section-tag" style="margin-bottom:2px">Account</div>
+              <h3 class="panel-title" id="profile-heading">My Profile</h3>
+            </div>
+            <span class="tag tag-green" id="profile-status-tag">Signed In</span>
+          </div>
+
+          <div class="profile-header">
+            <div class="profile-av" id="profile-av">?</div>
+            <div>
+              <div class="profile-meta-name" id="profile-full-name"></div>
+              <div class="profile-meta-sub" id="profile-email"></div>
+            </div>
+          </div>
+
+          <div class="profile-grid">
+            <div class="profile-item">
+              <div class="profile-label">Department</div>
+              <div class="profile-value" id="profile-dept"></div>
+            </div>
+            <div class="profile-item">
+              <div class="profile-label">Year / Semester</div>
+              <div class="profile-value" id="profile-year"></div>
+            </div>
+            <div class="profile-item">
+              <div class="profile-label">College / School</div>
+              <div class="profile-value" id="profile-college"></div>
+            </div>
+            <div class="profile-item">
+              <div class="profile-label">UID / Roll Number</div>
+              <div class="profile-value" id="profile-uid"></div>
+            </div>
+            <div class="profile-item">
+              <div class="profile-label">Mobile</div>
+              <div class="profile-value" id="profile-mobile"></div>
+            </div>
+            <div class="profile-item">
+              <div class="profile-label">Location</div>
+              <div class="profile-value" id="profile-location"></div>
+            </div>
+            <div class="profile-item">
+              <div class="profile-label">Member Since</div>
+              <div class="profile-value" id="profile-joined"></div>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <span style="font-size:0.82rem;color:var(--gray-600)">Signed in on this browser</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openLogoutModal()">🚪 Logout</button>
+          </div>
+        </section>
+
+        <!-- Empty States / Real User Activity -->
+        <section class="panel-card reveal" aria-labelledby="activity-heading">
+          <div class="panel-header">
+            <div>
+              <div class="section-tag" style="margin-bottom:2px">Workspace</div>
+              <h3 class="panel-title" id="activity-heading">My Activity</h3>
+            </div>
+          </div>
+
+          <div class="empty-stack">
+            <div id="user-notes-container"></div>
+            <div id="user-feedback-container"></div>
+            <div class="empty-state">
+              <div class="empty-icon">📚</div>
+              <div class="empty-title">No study sessions tracked yet</div>
+              <div class="empty-desc">Your dashboard stays clean until you explore materials or contribute. Jump into resources to start studying.</div>
+              <div class="empty-actions">
+                <a href="resources.html" class="btn btn-saffron btn-sm">Browse Resources</a>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
 
-    <!-- Stats -->
-    <div class="stats-grid">
-      <div class="stat-card reveal"><div class="stat-icon">📖</div><div class="stat-num">48</div><div class="stat-label">Textbooks Available</div></div>
-      <div class="stat-card reveal"><div class="stat-icon">📚</div><div class="stat-num">72</div><div class="stat-label">Reference Books</div></div>
-      <div class="stat-card reveal"><div class="stat-icon">🗂️</div><div class="stat-num">10 Yrs</div><div class="stat-label">PYQ Papers</div></div>
-      <div class="stat-card reveal"><div class="stat-icon">📝</div><div class="stat-num">120+</div><div class="stat-label">Practice Papers</div></div>
-    </div>
-
-    <!-- Quick Access -->
-    <div class="reveal">
-      <div class="section-tag">Quick Access</div>
-      <h3 style="font-family:'Baloo 2',cursive;font-size:1.35rem;font-weight:700;color:var(--navy);margin-bottom:4px">Jump Right In</h3>
-      <div class="quick-grid">
-        <a href="resources.html#textbooks" class="quick-card"><div class="qc-icon">📖</div><div class="qc-label">Textbooks</div></a>
-        <a href="resources.html#reference" class="quick-card"><div class="qc-icon">📚</div><div class="qc-label">Reference Books</div></a>
-        <a href="resources.html#notes" class="quick-card"><div class="qc-icon">✏️</div><div class="qc-label">Notes</div></a>
-        <a href="resources.html#practice" class="quick-card"><div class="qc-icon">📝</div><div class="qc-label">Practice Papers</div></a>
-        <a href="resources.html#pyq" class="quick-card"><div class="qc-icon">🗂️</div><div class="qc-label">PYQ Papers</div></a>
-        <a href="smriti.html" class="quick-card"><div class="qc-icon">🤖</div><div class="qc-label">SMRITI AI</div></a>
-        <a href="notes.html" class="quick-card"><div class="qc-icon">⬆️</div><div class="qc-label">Upload Notes</div></a>
-        <a href="feedback.html" class="quick-card"><div class="qc-icon">💬</div><div class="qc-label">Feedback</div></a>
-      </div>
-    </div>
-
-    <!-- Notices -->
-    <div style="margin-top:40px" class="reveal">
-      <div class="section-tag">Notice Board</div>
-      <h3 style="font-family:'Baloo 2',cursive;font-size:1.35rem;font-weight:700;color:var(--navy);margin-bottom:16px">Latest Updates</h3>
-      <div class="notice-card" style="border-left-color:var(--saffron)">
-        <div style="font-weight:700;color:var(--navy);margin-bottom:3px">🆕 SMRITI AI is Now LIVE with Real Intelligence!</div>
-        <div style="font-size:0.84rem;color:var(--gray-600)">SMRITI now uses a real AI API. Ask any academic question and get intelligent answers instantly.</div>
-      </div>
-      <div class="notice-card" style="border-left-color:var(--green)">
-        <div style="font-weight:700;color:var(--navy);margin-bottom:3px">📝 Notes Upload & Ranking System Active</div>
-        <div style="font-size:0.84rem;color:var(--gray-600)">You can now upload your handwritten or typed notes. Get rated by peers and earn rankings!</div>
-      </div>
-      <div class="notice-card" style="border-left-color:#7C3AED">
-        <div style="font-weight:700;color:var(--navy);margin-bottom:3px">📚 All Departments Fully Updated</div>
-        <div style="font-size:0.84rem;color:var(--gray-600)">BSc IT, B.Tech (CSE/Mech/Civil), Pharmacy, B.Com — all semester-wise subjects now available.</div>
+    <!-- Unauthenticated Fallback -->
+    <div id="unauth-dashboard" class="unauth-state" style="display:none">
+      <div class="empty-icon">🔐</div>
+      <h3 class="empty-title" style="font-size:1.35rem;margin-bottom:8px">Sign in to view your dashboard</h3>
+      <p class="empty-desc">No active account session was found. Log in or create an account to access your profile and personalized shortcuts.</p>
+      <div class="empty-actions">
+        <a href="login.html" class="btn btn-saffron">Login</a>
+        <a href="signup.html" class="btn btn-outline">Sign Up</a>
       </div>
     </div>
   </div>
 </div>
+
+<!-- Logout Confirmation Modal -->
+<div class="modal-overlay" id="logout-modal" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 class="modal-title" id="logout-modal-title">Log out of SAKSHAR?</h3>
+      <button type="button" class="modal-close" onclick="closeLogoutModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.93rem;color:var(--gray-600);line-height:1.6">You will be signed out of your current session on this device and returned to the home page.</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeLogoutModal()">Cancel</button>
+      <button type="button" class="btn btn-saffron btn-sm" onclick="confirmLogout()">Yes, Logout</button>
+    </div>
+  </div>
+</div>
+
 <footer class="main-footer"><div id="main-footer"></div></footer>
 <script src="shared.js"></script>
 <script>
-if(!requireAuth()){}
+function valOrFallback(val){
+  if(val===undefined||val===null)return 'Not provided';
+  const trimmed=String(val).trim();
+  return trimmed?trimmed:'Not provided';
+}
+
+function getUserInitial(u){
+  const source=(u.fname||u.lname||u.email||'').trim();
+  return source?source[0].toUpperCase():'?';
+}
+
+function renderEmptyState(container, icon, title, desc, ctaText, ctaHref){
+  container.innerHTML='';
+  const box=document.createElement('div');
+  box.className='empty-state';
+
+  const ic=document.createElement('div');
+  ic.className='empty-icon';
+  ic.textContent=icon;
+
+  const t=document.createElement('div');
+  t.className='empty-title';
+  t.textContent=title;
+
+  const d=document.createElement('div');
+  d.className='empty-desc';
+  d.textContent=desc;
+
+  const actions=document.createElement('div');
+  actions.className='empty-actions';
+  const link=document.createElement('a');
+  link.className='btn btn-outline btn-sm';
+  link.href=ctaHref;
+  link.textContent=ctaText;
+  actions.appendChild(link);
+
+  box.append(ic,t,d,actions);
+  container.appendChild(box);
+}
+
+function renderUserNotes(u){
+  const container=document.getElementById('user-notes-container');
+  let notes=[];
+  try{
+    const stored=JSON.parse(localStorage.getItem('sakshar_notes')||'[]');
+    if(Array.isArray(stored)&&u.email){
+      notes=stored.filter(n=>n&&n.uploaderEmail&&n.uploaderEmail===u.email);
+    }
+  }catch{notes=[];}
+
+  if(!notes.length){
+    renderEmptyState(
+      container,
+      '📝',
+      'No uploaded notes yet',
+      'Notes you upload under your account will appear here.',
+      'Upload Notes',
+      'notes.html'
+    );
+    return;
+  }
+
+  container.innerHTML='';
+  const list=document.createElement('div');
+  list.className='activity-list';
+  notes.slice(0,3).forEach(n=>{
+    const item=document.createElement('div');
+    item.className='activity-item';
+    const left=document.createElement('div');
+    const title=document.createElement('div');
+    title.className='activity-title';
+    title.textContent=n.title||'Untitled Note';
+    const sub=document.createElement('div');
+    sub.className='activity-sub';
+    sub.textContent=n.subject||'Note';
+    left.append(title,sub);
+    item.appendChild(left);
+    list.appendChild(item);
+  });
+  container.appendChild(list);
+}
+
+function renderUserFeedback(u){
+  const container=document.getElementById('user-feedback-container');
+  let feedbacks=[];
+  try{
+    const stored=JSON.parse(localStorage.getItem('sakshar_feedbacks')||'[]');
+    if(Array.isArray(stored)&&u.email){
+      feedbacks=stored.filter(f=>f&&f.email&&f.email===u.email);
+    }
+  }catch{feedbacks=[];}
+
+  if(!feedbacks.length){
+    renderEmptyState(
+      container,
+      '💬',
+      'No feedback submitted yet',
+      'Have a suggestion or issue to report? Share your thoughts with us.',
+      'Send Feedback',
+      'feedback.html'
+    );
+    return;
+  }
+
+  container.innerHTML='';
+  const list=document.createElement('div');
+  list.className='activity-list';
+  feedbacks.slice(0,3).forEach(f=>{
+    const item=document.createElement('div');
+    item.className='activity-item';
+    const left=document.createElement('div');
+    const title=document.createElement('div');
+    title.className='activity-title';
+    title.textContent=f.subject||f.category||'Feedback';
+    const sub=document.createElement('div');
+    sub.className='activity-sub';
+    sub.textContent=f.date||'Submitted';
+    left.append(title,sub);
+    item.appendChild(left);
+    list.appendChild(item);
+  });
+  container.appendChild(list);
+}
+
+function openLogoutModal(){
+  document.getElementById('logout-modal').classList.add('open');
+}
+
+function closeLogoutModal(){
+  document.getElementById('logout-modal').classList.remove('open');
+}
+
+function confirmLogout(){
+  closeLogoutModal();
+  if(typeof doLogout==='function'){
+    doLogout();
+  }else{
+    clearCurrentUser();
+    window.location.href='index.html';
+  }
+}
+
+document.getElementById('logout-modal').addEventListener('click',function(e){
+  if(e.target===this)closeLogoutModal();
+});
+
+requireAuth();
 const u=getCurrentUser();
 if(u){
-  document.getElementById('wb-av').textContent=u.fname?u.fname[0].toUpperCase():'S';
-  document.getElementById('wb-name').textContent=(u.fname||'')+(u.lname?' '+u.lname:'');
-  const deptObj=DEPT_LIST.find(d=>d.id===u.dept);
-  document.getElementById('wb-dept').textContent=(deptObj?deptObj.icon+' '+deptObj.label:'Student')+' | '+( u.college||'');
+  document.getElementById('auth-dashboard').style.display='block';
+  document.getElementById('unauth-dashboard').style.display='none';
+
+  const fullName=[u.fname,u.lname].filter(Boolean).join(' ').trim();
+  const displayName=fullName||u.email||'Account';
+  const initial=getUserInitial(u);
+  const deptObj=typeof DEPT_LIST!=='undefined'?DEPT_LIST.find(d=>d.id===u.dept):null;
+  const deptLabel=deptObj?(deptObj.icon+' '+deptObj.label):valOrFallback(u.dept);
+  const locationText=[u.city,u.state].filter(Boolean).join(', ');
+
+  document.getElementById('wb-av').textContent=initial;
+  document.getElementById('wb-name').textContent=displayName;
+  document.getElementById('wb-dept').textContent=[deptObj?deptObj.label:u.dept,u.college].filter(Boolean).join(' • ');
+
+  document.getElementById('profile-av').textContent=initial;
+  document.getElementById('profile-full-name').textContent=valOrFallback(fullName);
+  document.getElementById('profile-email').textContent=valOrFallback(u.email);
+  document.getElementById('profile-dept').textContent=deptLabel;
+  document.getElementById('profile-year').textContent=valOrFallback(u.year);
+  document.getElementById('profile-college').textContent=valOrFallback(u.college);
+  document.getElementById('profile-uid').textContent=valOrFallback(u.uid);
+  document.getElementById('profile-mobile').textContent=valOrFallback(u.mobile);
+  document.getElementById('profile-location').textContent=valOrFallback(locationText);
+  document.getElementById('profile-joined').textContent=valOrFallback(u.joinDate);
+
+  renderUserNotes(u);
+  renderUserFeedback(u);
+}else{
+  document.getElementById('auth-dashboard').style.display='none';
+  document.getElementById('unauth-dashboard').style.display='block';
 }
+
 renderNav('dashboard');
 renderFooter();
 initReveal();
